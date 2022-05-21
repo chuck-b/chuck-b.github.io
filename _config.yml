@@ -1,6 +1,6 @@
 title: Researcher
 url: "https://chuck-b.github.io"
-baseurl: "/researcher"
+baseurl: ""
 
 markdown: kramdown
 #ins_logo: "./bits-logo.png"
@@ -9,15 +9,13 @@ tracking_id: #
 
 footer: yes
 footer_url: "https://github.com/ankitsultana"
-footer_text: "Page Based on Researcher by Ankit Sultana"
+footer_text: "Website design forked from Research Template"
 
 sass:
     style: compressed
     sass_dir: _sass
 
 nav:
- - name: "About"
-   link: "/researcher/"
  - name: "Resume"
    link: "resume.pdf"
  - name: "Contact"

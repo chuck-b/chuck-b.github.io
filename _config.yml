@@ -17,6 +17,6 @@ sass:
 
 nav:
  - name: "Resume"
-   link: "resume.pdf"
+   link: "huchuk-resume.pdf"
  - name: "Contact"
    link: "contact"

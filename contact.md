@@ -3,24 +3,20 @@ layout: default
 is_contact: true
 ---
 
-* Email: [foo@xyz.com](mailto:foo@xyz.com)
+* Email: [brent.huchuk[at]gmail.com](mailto:brent.huchuk@gmail.com)
 
-* Phone: [+91-123123](tel:+91-123123)
 
 ---
 
-## Mailing Address
+## Location 
 
-> 221B, Baker Street
+> Toronto
 >
-> London
->
-> United Kingdom
+> Canada
 
 ---
 
 ## Social
 
-1. [Facebook](#)
-2. [Twitter](#)
-3. [Google+](#)
+1. [LinkedIn](https://www.linkedin.com/in/brenthuchuk/)
+2. [Google Scholar](https://scholar.google.com/citations?user=TP4ObX0AAAAJ&hl=en&oi=ao)

@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brent Huchuk, PhD, PEng · Buildings in layers</title>
+<meta name="description" content="Brent Huchuk, engineer and data scientist. Research on building energy systems and machine learning: models that get building physics right, certifiable control of interconnected systems, and retrofit decisions checked against measured outcomes.">
+<link rel="canonical" href="https://chuck-b.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chuck-b.github.io/">
+<meta property="og:title" content="Brent Huchuk · Buildings are layers that talk to each other.">
+<meta property="og:description" content="Building energy systems × machine learning. Building decisions that get the physics right, even with missing data.">
+<meta property="og:image" content="https://chuck-b.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Exploded axonometric drawing of a building in five layers.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F2F1EC">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+
+<header class="site-head">
+<nav aria-label="Primary" class="wrap nav">
+<a href="#top" class="brand"><span class="brand-name">B. HUCHUK</span><span class="brand-cred">PhD, PEng</span></a>
+<div class="nav-links">
+<a href="#research">Research</a>
+<a href="#projects">Projects</a>
+<a href="#publications">Publications</a>
+<a href="#about">About</a>
+<a href="/huchuk-resume.pdf" class="ul">CV ↗</a>
+</div>
+</nav>
+</header>
+
+<main>
+<section id="top" class="hero grid-bg rule">
+<div class="wrap hero-grid">
+
+<div class="hero-copy">
+<div class="eyebrow">BUILDING ENERGY SYSTEMS × MACHINE LEARNING</div>
+<h1>Buildings are layers that talk to each other.</h1>
+<p class="lede">I’m Brent Huchuk, an engineer and data scientist. Envelope, plant, people and data each behave on their own terms, and every decision about how a building is run or upgraded has to account for all of them, usually with patchy data. I work on making those decisions physically correct and checkable.</p>
+
+<div class="picker">
+<div class="picker-head">
+<span class="eyebrow-sm" id="layers-label">SELECT A LAYER</span>
+<span class="legend">
+<span><svg width="28" height="6" aria-hidden="true"><line x1="0" y1="3" x2="28" y2="3" stroke="#1B1D22" stroke-width="1.5"/></svg>past work</span>
+<span><svg width="28" height="6" aria-hidden="true"><line x1="0" y1="3" x2="28" y2="3" stroke="#2C62A8" stroke-width="1.5" stroke-dasharray="4 3"/></svg>proposed</span>
+</span>
+</div>
+<div role="group" aria-labelledby="layers-label" class="layer-list" id="layer-list"></div>
+</div>
+</div>
+
+<div class="hero-figure">
+<div class="stage" id="stage" role="img" aria-label="Exploded axonometric drawing of a building in five layers: meters and data, envelope, people, plant and systems, and a floating model layer.">
+<svg viewBox="110 0 620 480" class="lyr l1" data-layer="meters" aria-hidden="true" focusable="false"><g class="shift"><g class="anim">
+<polygon points="136.3,317.5 370.1,452.5 370.1,447.6 136.3,312.6" class="f sl"/>
+<polygon points="370.1,452.5 533.8,358.0 533.8,353.1 370.1,447.6" class="f sr"/>
+<polygon points="300.0,218.1 136.3,312.6 370.1,447.6 533.8,353.1" class="f tp"/>
+<polygon points="188.9,336.3 203.0,344.4 203.0,330.9 188.9,322.8" class="f sl"/>
+<polygon points="203.0,344.4 211.1,339.6 211.1,326.1 203.0,330.9" class="f sr"/>
+<polygon points="197.1,318.0 188.9,322.8 203.0,330.9 211.1,326.1" class="f tp"/>
+<polygon points="259.1,376.8 273.1,384.9 273.1,371.4 259.1,363.3" class="f sl"/>
+<polygon points="273.1,384.9 281.3,380.1 281.3,366.6 273.1,371.4" class="f sr"/>
+<polygon points="267.3,358.5 259.1,363.3 273.1,371.4 281.3,366.6" class="f tp"/>
+<polygon points="329.2,417.3 343.3,425.4 343.3,411.9 329.2,403.8" class="f sl"/>
+<polygon points="343.3,425.4 351.4,420.6 351.4,407.1 343.3,411.9" class="f sr"/>
+<polygon points="337.4,399.0 329.2,403.8 343.3,411.9 351.4,407.1" class="f tp"/>
+<polyline points="199.5,332.3 162.0,353.9" class="dash"/>
+<polyline points="269.6,372.8 232.2,394.4" class="dash"/>
+<polyline points="339.7,413.3 302.3,434.9" class="dash"/>
+<polyline points="162.0,353.9 353.8,464.6" class="dash"/>
+<line x1="376.1" y1="449.8" x2="600.0" y2="449.8" class="leader"/>
+<circle cx="376.1" cy="449.8" r="2.2" class="dot"/>
+<text x="608" y="445.8" class="lbn">01</text>
+<text x="608" y="460.8" class="lbl">METERS &amp; DATA</text>
+</g></g></svg>
+<svg viewBox="110 0 620 480" class="lyr l2" data-layer="envelope" aria-hidden="true" focusable="false"><g class="shift"><g class="anim">
+<polygon points="183.1,277.0 370.1,385.0 370.1,309.4 183.1,201.4" class="f sl"/>
+<polygon points="370.1,385.0 487.1,317.5 487.1,241.9 370.1,309.4" class="f sr"/>
+<polyline points="183.1,201.4 300.0,133.9 487.1,241.9" class="thin"/>
+<polygon points="197.1,275.7 222.8,290.5 222.8,268.9 197.1,254.1" class="win"/>
+<line x1="197.1" y1="260.8" x2="222.8" y2="275.6" class="thin"/>
+<polygon points="197.1,241.9 222.8,256.8 222.8,235.1 197.1,220.3" class="win"/>
+<line x1="197.1" y1="227.1" x2="222.8" y2="241.9" class="thin"/>
+<polygon points="241.5,301.3 267.3,316.2 267.3,294.6 241.5,279.7" class="win"/>
+<line x1="241.5" y1="286.4" x2="267.3" y2="301.3" class="thin"/>
+<polygon points="241.5,267.6 267.3,282.4 267.3,260.8 241.5,245.9" class="win"/>
+<line x1="241.5" y1="252.7" x2="267.3" y2="267.6" class="thin"/>
+<polygon points="286.0,326.9 311.7,341.8 311.7,320.2 286.0,305.3" class="win"/>
+<line x1="286.0" y1="312.1" x2="311.7" y2="326.9" class="thin"/>
+<polygon points="286.0,293.2 311.7,308.1 311.7,286.4 286.0,271.6" class="win"/>
+<line x1="286.0" y1="278.3" x2="311.7" y2="293.2" class="thin"/>
+<polygon points="330.4,352.6 356.1,367.4 356.1,345.8 330.4,331.0" class="win"/>
+<line x1="330.4" y1="337.7" x2="356.1" y2="352.6" class="thin"/>
+<polygon points="330.4,318.8 356.1,333.7 356.1,312.1 330.4,297.2" class="win"/>
+<line x1="330.4" y1="304.0" x2="356.1" y2="318.8" class="thin"/>
+<polygon points="473.0,316.2 440.3,335.1 440.3,313.4 473.0,294.6" class="win"/>
+<line x1="473.0" y1="301.3" x2="440.3" y2="320.2" class="thin"/>
+<polygon points="473.0,282.4 440.3,301.3 440.3,279.7 473.0,260.8" class="win"/>
+<line x1="473.0" y1="267.6" x2="440.3" y2="286.4" class="thin"/>
+<polygon points="419.2,347.2 386.5,366.1 386.5,344.5 419.2,325.6" class="win"/>
+<line x1="419.2" y1="332.3" x2="386.5" y2="351.2" class="thin"/>
+<polygon points="419.2,313.4 386.5,332.4 386.5,310.8 419.2,291.8" class="win"/>
+<line x1="419.2" y1="298.6" x2="386.5" y2="317.5" class="thin"/>
+<line x1="434.6" y1="305.9" x2="600.0" y2="305.9" class="leader"/>
+<circle cx="434.6" cy="305.9" r="2.2" class="dot"/>
+<text x="608" y="301.9" class="lbn">02</text>
+<text x="608" y="316.9" class="lbl">ENVELOPE</text>
+</g></g></svg>
+<svg viewBox="110 0 620 480" class="lyr l3" data-layer="people" aria-hidden="true" focusable="false"><g class="shift"><g class="anim">
+<polygon points="183.1,166.3 370.1,274.3 370.1,268.4 183.1,160.4" class="f sl"/>
+<polygon points="370.1,274.3 487.1,206.8 487.1,200.9 370.1,268.4" class="f sr"/>
+<polygon points="300.0,92.9 183.1,160.4 370.1,268.4 487.1,200.9" class="f tp"/>
+<line x1="363.1" y1="129.3" x2="246.2" y2="196.8" class="thin"/>
+<line x1="426.3" y1="165.8" x2="309.4" y2="233.3" class="thin"/>
+<line x1="241.5" y1="126.6" x2="428.6" y2="234.6" class="thin"/>
+<line x1="300.0" y1="125.3" x2="300.0" y2="110.4" class="fig"/>
+<circle cx="300.0" cy="107.2" r="3.2" class="head"/>
+<line x1="257.9" y1="165.8" x2="257.9" y2="150.9" class="fig"/>
+<circle cx="257.9" cy="147.7" r="3.2" class="head"/>
+<line x1="358.5" y1="167.1" x2="358.5" y2="152.3" class="fig"/>
+<circle cx="358.5" cy="149.1" r="3.2" class="head"/>
+<line x1="311.7" y1="204.9" x2="311.7" y2="190.1" class="fig"/>
+<circle cx="311.7" cy="186.9" r="3.2" class="head"/>
+<line x1="430.9" y1="195.5" x2="430.9" y2="180.6" class="fig"/>
+<circle cx="430.9" cy="177.4" r="3.2" class="head"/>
+<line x1="386.5" y1="231.9" x2="386.5" y2="217.1" class="fig"/>
+<circle cx="386.5" cy="213.9" r="3.2" class="head"/>
+<line x1="307.0" y1="177.9" x2="307.0" y2="163.1" class="fig"/>
+<circle cx="307.0" cy="159.9" r="3.2" class="head"/>
+<polygon points="194.8,146.9 197.1,148.2 197.1,136.1 194.8,134.7" class="f sl"/>
+<polygon points="197.1,148.2 205.3,143.5 205.3,131.3 197.1,136.1" class="f sr"/>
+<polygon points="203.0,130.0 194.8,134.7 197.1,136.1 205.3,131.3" class="f tp"/>
+<line x1="434.6" y1="235.2" x2="600.0" y2="235.2" class="leader"/>
+<circle cx="434.6" cy="235.2" r="2.2" class="dot"/>
+<text x="608" y="231.2" class="lbn">03</text>
+<text x="608" y="246.2" class="lbl">PEOPLE</text>
+</g></g></svg>
+<svg viewBox="110 0 620 480" class="lyr l4" data-layer="plant" aria-hidden="true" focusable="false"><g class="shift"><g class="anim">
+<polygon points="183.1,112.3 370.1,220.3 370.1,213.3 183.1,105.3" class="f sl"/>
+<polygon points="370.1,220.3 487.1,152.8 487.1,145.8 370.1,213.3" class="f sr"/>
+<polygon points="300.0,37.8 183.1,105.3 370.1,213.3 487.1,145.8" class="f tp"/>
+<polygon points="264.9,79.6 316.4,109.3 316.4,85.0 264.9,55.3" class="f sl"/>
+<polygon points="316.4,109.3 351.4,89.1 351.4,64.8 316.4,85.0" class="f sr"/>
+<polygon points="300.0,35.1 264.9,55.3 316.4,85.0 351.4,64.8" class="f tp"/>
+<polygon points="356.1,124.2 388.9,143.1 388.9,110.7 356.1,91.8" class="f sl"/>
+<polygon points="388.9,143.1 421.6,124.2 421.6,91.8 388.9,110.7" class="f sr"/>
+<polygon points="388.9,72.9 356.1,91.8 388.9,110.7 421.6,91.8" class="f tp"/>
+<polygon points="356.1,178.2 379.5,191.7 379.5,175.5 356.1,162.0" class="f sl"/>
+<polygon points="379.5,191.7 412.2,172.8 412.2,156.6 379.5,175.5" class="f sr"/>
+<polygon points="388.9,143.1 356.1,162.0 379.5,175.5 412.2,156.6" class="f tp"/>
+<polyline points="335.1,86.4 349.1,94.5 300.0,122.8 365.5,160.6" class="duct"/>
+<polyline points="372.5,125.5 349.1,139.0 274.3,95.8 290.6,86.4" class="duct"/>
+<line x1="434.6" y1="178.5" x2="600.0" y2="178.5" class="leader"/>
+<circle cx="434.6" cy="178.5" r="2.2" class="dot"/>
+<text x="608" y="174.5" class="lbn">04</text>
+<text x="608" y="189.5" class="lbl">PLANT &amp; SYSTEMS</text>
+</g></g></svg>
+<svg viewBox="110 0 620 480" class="lyr l5" data-layer="model" aria-hidden="true" focusable="false"><g class="shift"><g class="anim">
+<polygon points="300.0,-22.7 487.1,85.3 370.1,152.8 183.1,44.8" class="dash fillm"/>
+<polygon points="300.0,-82.1 487.1,25.9 370.1,93.4 183.1,-14.6" class="dash"/>
+<line x1="300.0" y1="-22.7" x2="300.0" y2="-82.1" class="dash"/>
+<line x1="487.1" y1="85.3" x2="487.1" y2="25.9" class="dash"/>
+<line x1="370.1" y1="152.8" x2="370.1" y2="93.4" class="dash"/>
+<line x1="183.1" y1="44.8" x2="183.1" y2="-14.6" class="dash"/>
+<line x1="307.0" y1="-15.9" x2="372.5" y2="0.2" class="thin"/>
+<line x1="372.5" y1="0.2" x2="416.9" y2="61.0" class="thin"/>
+<line x1="307.0" y1="-15.9" x2="269.6" y2="21.9" class="thin"/>
+<line x1="269.6" y1="21.9" x2="335.1" y2="46.2" class="thin"/>
+<line x1="335.1" y1="46.2" x2="372.5" y2="0.2" class="thin"/>
+<line x1="335.1" y1="46.2" x2="337.4" y2="71.8" class="thin"/>
+<line x1="337.4" y1="71.8" x2="416.9" y2="61.0" class="thin"/>
+<line x1="269.6" y1="21.9" x2="337.4" y2="71.8" class="thin"/>
+<circle cx="307.0" cy="-15.9" r="3.6" class="node"/>
+<circle cx="372.5" cy="0.2" r="3.6" class="node"/>
+<circle cx="416.9" cy="61.0" r="3.6" class="node"/>
+<circle cx="269.6" cy="21.9" r="3.6" class="node"/>
+<circle cx="337.4" cy="71.8" r="3.6" class="node"/>
+<circle cx="335.1" cy="46.2" r="3.6" class="node"/>
+<line x1="434.6" y1="89.4" x2="600.0" y2="89.4" class="leader"/>
+<circle cx="434.6" cy="89.4" r="2.2" class="dot"/>
+<text x="608" y="85.4" class="lbn">05</text>
+<text x="608" y="100.4" class="lbl">MODEL</text>
+</g></g></svg>
+</div>
+
+<div class="detail" id="detail" aria-live="polite">
+<div class="detail-head">
+<span class="eyebrow-sm" id="d-label">LAYER 05 · MODEL</span>
+<span class="tag proposed" id="d-tag">PROPOSED · ONGOING</span>
+</div>
+<h2 id="d-thread">Build: models that get building physics right</h2>
+<p id="d-now">General-purpose AI models have seen little building physics. Energy balances, psychrometrics and equipment limits can grade an answer automatically, so simulation can train models, not only test them, and show where each model and rule of thumb can be trusted.</p>
+<div class="detail-past">
+<span class="eyebrow-sm">PAST WORK</span>
+<span id="d-past">Building, fluid and equipment simulators joined into one differentiable stack at PassiveLogic. Large synthetic, physics-based building datasets and ML surrogates at Cambio. Thermal models learned from smart-thermostat data.</span>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="research" class="rule">
+<div class="wrap band stack-48">
+<div class="split">
+<div class="stack-16">
+<span class="eyebrow">02 — RESEARCH DIRECTION · IN DEVELOPMENT</span>
+<h2 class="h2">Building decisions that get the physics right, even with missing data.</h2>
+</div>
+<p class="intro">Owners now run hundreds of buildings at once, and more of their choices pass through expert systems, machine learning and AI agents. My program puts heat-transfer physics and engineering knowledge into those tools and tests them against how real buildings perform, in three connected projects: build, operate, invest.</p>
+</div>
+<div class="projects">
+<article>
+<span class="proj-tag">01 BUILD / LAYER 05 · MODEL</span>
+<h3>Models that get building physics right</h3>
+<p>Simulators such as EnergyPlus and Modelica, along with codified checks like energy-balance closure and equipment limits, can grade a model’s answer with no human reviewer. That turns building physics into a training signal. The outputs: open simulation datasets, a public benchmark scored on hard physical checks, and maps of where each model, and each rule of thumb, can be trusted.</p>
+</article>
+<article>
+<span class="proj-tag">02 OPERATE / LAYER 04 · PLANT</span>
+<h3>Certifiable control of interconnected systems</h3>
+<p>Central plants, campus and district energy, and thermal storage are tightly coupled, yet every site is still mapped and tuned by hand. Semantic models such as Brick can work out how a site is connected from its automation data, then configure predictive controllers that hold equipment and comfort limits as guarantees, from co-simulation to field pilots.</p>
+</article>
+<article>
+<span class="proj-tag">03 INVEST / LAYERS 02 + 01 · ENVELOPE, METERS</span>
+<h3>Retrofit decisions, checked against what happened</h3>
+<p>How little information is enough for a sound retrofit decision? Fill in missing building and equipment data with honest uncertainty, find which missing fact would most change the answer, and, after the work is done, estimate real savings from partial monitoring and feed them back into the next decision.</p>
+</article>
+</div>
+</div>
+</section>
+
+<section id="projects" class="rule alt">
+<div class="wrap band stack-40">
+<div class="stack-16">
+<span class="eyebrow">03 — PROJECTS, PAST AND PRESENT</span>
+<h2 class="h2">From one office window to whole portfolios.</h2>
+</div>
+<div class="scroll" tabindex="0" role="region" aria-label="Projects table, scrolls horizontally">
+<table class="tbl">
+<thead>
+<tr><th scope="col" style="width:14%">WHEN</th><th scope="col" style="width:27%">WHERE</th><th scope="col" style="width:41%">WHAT</th><th scope="col" style="width:18%">LAYERS</th></tr>
+</thead>
+<tbody>
+<tr><td class="when now">2023–now</td><th scope="row">Cambio, Toronto<br><span class="role">Founding Staff Data Scientist</span></th><td class="what">Lead the system that recommends electrification and retrofits across commercial real estate portfolios, combining expert systems, generative AI and machine learning. Set its evaluation and verification standards, including checks of generated values against physical limits.</td><td class="meta">02 Envelope · 01 Meters · 05 Model</td></tr>
+<tr><td class="when now">2026–now</td><th scope="row">Independent research<br><span class="role">Generative building energy modelling</span></th><td class="what">Multi-agent tooling that builds building energy simulation models automatically.</td><td class="meta">05 Model</td></tr>
+<tr><td class="when now">2026–now</td><th scope="row">Carleton University<br><span class="role">Adjunct Research Professor</span></th><td class="what">Civil and Environmental Engineering: research collaboration and co-supervision.</td><td class="meta">—</td></tr>
+<tr><td class="when">2022–23</td><th scope="row">PassiveLogic<br><span class="role">Computational Physics Engineer</span></th><td class="what">Heat-transfer features for building digital twins; building, fluid and equipment simulators joined into one differentiable stack; gradient-based control optimization for comfort and equipment efficiency.</td><td class="meta">05 Model · 04 Plant</td></tr>
+<tr><td class="when">2020–22</td><th scope="row">National Research Council Canada<br><span class="role">Research Associate</span></th><td class="what">Savings evaluation across partner building portfolios, data-driven automation and diagnostics for small and medium buildings, and a review of weatherization programs to inform future codes.</td><td class="meta">04 Plant · 01 Meters</td></tr>
+<tr><td class="when">2018–23</td><th scope="row">IEA EBC Annex 79<br><span class="role">Contributing researcher</span></th><td class="what">Developing and demonstrating occupant-centric building controls, as part of an international research programme.</td><td class="meta">03 People</td></tr>
+<tr><td class="when">2017–21</td><th scope="row">University of Toronto<br><span class="role">PhD, Mechanical &amp; Industrial Eng.</span></th><td class="what">Connected residential thermostats at scale: how people use them, thermal models learned from their data, and data-driven HVAC control tested across hundreds of simulated homes.</td><td class="meta">03 People · 05 Model</td></tr>
+<tr><td class="when">2015–20</td><th scope="row">ecobee<br><span class="role">Building Energy Analyst, Data Scientist</span></th><td class="what">More than 25 control and diagnostic methods prototyped on a fleet of 100,000+ connected thermostats. Helped launch the open Donate Your Data dataset; member of the ENERGY STAR connected-thermostat metric working group.</td><td class="meta">03 People · 04 Plant</td></tr>
+<tr><td class="when">2012–14</td><th scope="row">Carleton University<br><span class="role">MASc, Civil Engineering</span></th><td class="what">Predictive shading control, including for Team Ontario’s 2013 Solar Decathlon entry, and commissioning a building automation test facility that is still in use.</td><td class="meta">02 Envelope</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="publications" class="rule">
+<div class="wrap band stack-40">
+<div class="pub-head">
+<div class="stack-16">
+<span class="eyebrow">04 — SELECTED PUBLICATIONS</span>
+<h2 class="h2">Twenty-three papers, 2013–2025.</h2>
+</div>
+<a href="/huchuk-resume.pdf" class="mono-link">Full list in CV ↗</a>
+</div>
+<div class="scroll" tabindex="0" role="region" aria-label="Publications table, scrolls horizontally">
+<table class="tbl pubs">
+<thead>
+<tr><th scope="col" style="width:8%">YEAR</th><th scope="col" style="width:56%">TITLE</th><th scope="col" style="width:22%">VENUE</th><th scope="col" style="width:14%">LAYER</th></tr>
+</thead>
+<tbody>
+<tr><td class="when">2025</td><th scope="row">Are complex baseline energy use models needed to accurately predict retrofit savings?</th><td class="venue">Journal of Physics: Conference Series</td><td class="meta">01 Meters</td></tr>
+<tr><td class="when">2022</td><th scope="row">Inverse model-based detection of programming logic faults in multiple zone VAV AHU systems</th><td class="venue">Building and Environment</td><td class="meta">04 Plant</td></tr>
+<tr><td class="when">2021</td><th scope="row">Development and evaluation of data-driven controls for residential smart thermostats</th><td class="venue">Energy and Buildings</td><td class="meta">03 People</td></tr>
+<tr><td class="when">2021</td><th scope="row">Evaluation of data-driven thermal models for multi-hour predictions using residential smart thermostat data</th><td class="venue">Journal of Building Performance Simulation</td><td class="meta">05 Model</td></tr>
+<tr><td class="when">2021</td><th scope="row">Is anyone home? A critical review of occupant-centric smart HVAC controls implementations in residential buildings</th><td class="venue">Building and Environment</td><td class="meta">03 People</td></tr>
+<tr><td class="when">2019</td><th scope="row">Comparison of machine learning models for occupancy prediction in residential buildings using connected thermostat data</th><td class="venue">Building and Environment</td><td class="meta">03 People</td></tr>
+<tr><td class="when">2018</td><th scope="row">Energy and comfort performance benefits of early detection of building sensor and actuator faults</th><td class="venue">Building Services Engineering Research and Technology</td><td class="meta">04 Plant</td></tr>
+<tr><td class="when">2016</td><th scope="row">Model-based predictive control of office window shades</th><td class="venue">Building Research &amp; Information</td><td class="meta">02 Envelope</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="about">
+<div class="wrap about">
+<div class="stack-16">
+<span class="eyebrow">05 — ABOUT</span>
+<h2 class="h2">Brent Huchuk, PhD, PEng</h2>
+<p class="intro">I’m Founding Staff Data Scientist at Cambio and an Adjunct Research Professor at Carleton University. Over a decade I’ve moved between research and industry: connected-thermostat data at ecobee, building portfolios at the National Research Council, and differentiable multi-physics simulation at PassiveLogic. I hold a PhD in Mechanical and Industrial Engineering from the University of Toronto and am a licensed Professional Engineer in Ontario. My work on how people actually use smart thermostats, and why they don’t always save energy, has been covered by The New York Times, the BBC and ASHRAE Journal. I judge research by whether people use it, so I favour open data, careful software and frequent deployment.</p>
+</div>
+<ul class="links">
+<li><a href="/huchuk-resume.pdf"><span>CV</span><span class="mono">PDF ↗</span></a></li>
+<li><a href="https://scholar.google.com/citations?user=TP4ObX0AAAAJ"><span>Google Scholar</span><span class="mono">scholar.google.com ↗</span></a></li>
+<li><a href="https://github.com/chuck-b"><span>GitHub</span><span class="mono">chuck-b ↗</span></a></li>
+<li><a href="https://www.linkedin.com/in/brenthuchuk/"><span>LinkedIn</span><span class="mono">brenthuchuk ↗</span></a></li>
+</ul>
+</div>
+</section>
+</main>
+
+<footer class="wrap foot">
+<span>Toronto, Ontario</span>
+<span>Solid lines: built. Dashed lines: proposed.</span>
+</footer>
+
+</body>
+</html>

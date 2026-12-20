@@ -61,7 +61,7 @@ h1,h2,h3,p{margin:0}
 .lbtn .lthread{font-size:13px;color:var(--muted2)}
 .lbtn.sel .lname{color:#9A3A15}
 
-.hero-figure{display:flex;flex-direction:column;gap:24px;min-width:0}
+.hero-figure{display:flex;flex-direction:column;gap:40px;min-width:0}
 .stage{position:relative;width:100%;aspect-ratio:620/480}
 .stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 
@@ -89,6 +89,24 @@ h1,h2,h3,p{margin:0}
 .lyr.on .tp{fill:#FCEFE7}.lyr.on .sl{fill:#F4DBCD}.lyr.on .sr{fill:#EAC6B2}
 .lyr.on .dot{fill:#B8461B}.lyr.on .lbl{fill:#B8461B}.lyr.on .dash{stroke:#B8461B}.lyr.on .node{stroke:#B8461B}.lyr.on .fillm{fill:rgba(184,70,27,.07)}
 .lyr.off{opacity:.34}
+
+/* Scroll explode. JS sets --a (1 -> 0) for the first half of the scroll range and
+   --b (0 -> 1) for the second half. --cy stacks the layers tighter than the design,
+   --sp spreads them wider; both 0 gives the drawing exactly as designed. */
+.l1{--cy:-30;--sp:30}.l2{--cy:0;--sp:14}.l3{--cy:18;--sp:0}.l4{--cy:42;--sp:-16}.l5{--cy:70;--sp:-34}
+.lyr .shift{transform:translateY(calc((var(--cy) * var(--a, 0) + var(--sp) * var(--b, 0)) * 1px));will-change:transform}
+
+/* Ambient flows. Solid = built, dashed = proposed, so moving dashes only ride on
+   dashed (proposed) lines or inside solid ducts. Added by JS when motion is allowed. */
+@keyframes flow{to{stroke-dashoffset:-14}}
+@keyframes sig{to{stroke-dashoffset:-34}}
+@keyframes air{to{stroke-dashoffset:-18}}
+@keyframes idle{0%,100%{transform:none}50%{transform:translateY(-1.4px)}}
+.motion .l1 .dash{animation:flow 1.8s linear infinite}
+.lyr .airflow{stroke:#F8F7F3;stroke-width:1;stroke-dasharray:2 7;stroke-linecap:round;fill:none;animation:air 1.6s linear infinite}
+.lyr .sig{stroke:#2C62A8;stroke-width:1.4;stroke-dasharray:4 30;stroke-linecap:round;fill:none;animation:sig 2.6s linear infinite}
+.lyr.on .sig{stroke:#B8461B}
+.lyr .occ{animation:idle 3.2s ease-in-out infinite}
 
 /* Detail panel */
 .detail{background:var(--panel);border:1px solid var(--ink);padding:24px 28px;display:flex;flex-direction:column;gap:16px}
@@ -150,6 +168,7 @@ h1,h2,h3,p{margin:0}
 }
 
 @media (prefers-reduced-motion:reduce){
-  .lyr .anim{animation:none}
+  .lyr .anim,.lyr .airflow,.lyr .sig,.lyr .occ,.motion .l1 .dash{animation:none}
+  .lyr .shift{transform:none}
   .lyr,.lyr *,.lbtn{transition:none!important}
 }

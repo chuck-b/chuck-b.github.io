@@ -113,4 +113,73 @@
   }
 
   setPicked(picked);
+
+  // ---- Motion: ambient flows and scroll-linked explode -------------------
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var motionReady = false;
+
+  function addFlows() {
+    if (motionReady) return;
+    motionReady = true;
+    stage.classList.add('motion');
+    // Air moving inside the plant ducts.
+    stage.querySelectorAll('.l4 .duct').forEach(function (duct, i) {
+      var air = duct.cloneNode(false);
+      air.setAttribute('class', 'airflow');
+      air.style.animationDelay = (-i * 0.8) + 's';
+      duct.parentNode.insertBefore(air, duct.nextSibling);
+    });
+    // Signals travelling along the model graph's edges, drawn under the nodes.
+    var firstNode = stage.querySelector('.l5 .node');
+    stage.querySelectorAll('.l5 line.thin').forEach(function (edge, i) {
+      var sig = edge.cloneNode(false);
+      sig.setAttribute('class', 'sig');
+      sig.style.animationDuration = (2.2 + (i % 3) * 0.5) + 's';
+      sig.style.animationDelay = (-i * 0.7) + 's';
+      firstNode.parentNode.insertBefore(sig, firstNode);
+    });
+    // Small idle sway for each occupant (body line + head circle).
+    stage.querySelectorAll('.l3 line.fig').forEach(function (body, i) {
+      var head = body.nextElementSibling;
+      var g = document.createElementNS(SVGNS, 'g');
+      g.setAttribute('class', 'occ');
+      g.style.animationDelay = (-i * 0.9) + 's';
+      body.parentNode.insertBefore(g, body);
+      g.appendChild(body);
+      if (head && head.classList.contains('head')) g.appendChild(head);
+    });
+  }
+
+  var ticking = false;
+  function updateExplode() {
+    ticking = false;
+    var r = stage.getBoundingClientRect();
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    var center = r.top + r.height / 2;
+    // Start where the drawing sits when the page opens (or mid-screen if it is
+    // further down, as on phones) and finish once it has moved ~35% of the screen.
+    var start = Math.min(vh * 0.55, center + window.pageYOffset);
+    var p = Math.max(0, Math.min(1, (start - center) / (vh * 0.35)));
+    stage.style.setProperty('--a', Math.max(0, 1 - 2 * p).toFixed(3));
+    stage.style.setProperty('--b', Math.max(0, 2 * p - 1).toFixed(3));
+  }
+  function onScroll() {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(updateExplode); }
+  }
+
+  function applyMotionPref() {
+    if (reduce.matches) {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      stage.style.setProperty('--a', '0');
+      stage.style.setProperty('--b', '0');
+    } else {
+      addFlows();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      updateExplode();
+    }
+  }
+  applyMotionPref();
+  if (reduce.addEventListener) reduce.addEventListener('change', applyMotionPref);
 })();

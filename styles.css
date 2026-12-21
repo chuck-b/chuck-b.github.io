@@ -90,11 +90,15 @@ h1,h2,h3,p{margin:0}
 .lyr.on .dot{fill:#B8461B}.lyr.on .lbl{fill:#B8461B}.lyr.on .dash{stroke:#B8461B}.lyr.on .node{stroke:#B8461B}.lyr.on .fillm{fill:rgba(184,70,27,.07)}
 .lyr.off{opacity:.34}
 
-/* Scroll explode. JS sets --a (1 -> 0) for the first half of the scroll range and
-   --b (0 -> 1) for the second half. --cy stacks the layers tighter than the design,
-   --sp spreads them wider; both 0 gives the drawing exactly as designed. */
-.l1{--cy:-30;--sp:30}.l2{--cy:0;--sp:14}.l3{--cy:18;--sp:0}.l4{--cy:42;--sp:-16}.l5{--cy:70;--sp:-34}
-.lyr .shift{transform:translateY(calc((var(--cy) * var(--a, 0) + var(--sp) * var(--b, 0)) * 1px));will-change:transform}
+/* Scroll explode. JS sets --a (1 -> 0) over the first half of the scroll range and
+   --b (0 -> 1) over the second half. At --a:1 the building is assembled: ground slab
+   under the walls and the plant deck sitting on them as the roof, with the people
+   and model layers and the labels hidden. --sp spreads the layers past the design.
+   Both 0 gives the drawing exactly as designed. */
+.l1{--cy:-62.6;--sp:30}.l2{--cy:0;--sp:14}.l3{--cy:89.1;--sp:0}.l4{--cy:89.1;--sp:-16}.l5{--cy:120;--sp:-34}
+.lyr .shift{transform:translateY(calc((var(--cy) * var(--a, 0) + var(--sp) * var(--b, 0)) * 1px));transition:transform .25s ease-out,opacity .25s ease-out}
+.l3 .shift,.l5 .shift{opacity:calc(1 - var(--a, 0))}
+.lyr .leader,.lyr .dot,.lyr .lbn,.lyr .lbl{opacity:calc(1 - var(--a, 0))}
 
 /* Ambient flows. Solid = built, dashed = proposed, so moving dashes only ride on
    dashed (proposed) lines or inside solid ducts. Added by JS when motion is allowed. */

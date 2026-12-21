@@ -33,6 +33,7 @@
   };
 
   var SVGNS = 'http://www.w3.org/2000/svg';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var list = document.getElementById('layer-list');
   var stage = document.getElementById('stage');
   if (!list || !stage) return;
@@ -43,7 +44,8 @@
   stage.querySelectorAll('svg.lyr').forEach(function (s) { svgs[s.getAttribute('data-layer')] = s; });
 
   var buttons = {};
-  var picked = 'model';
+  var picked = null;
+  var floor = 0; // once a layer is picked, keep the drawing at least as open as designed
 
   function swatch(proposed) {
     var svg = document.createElementNS(SVGNS, 'svg');
@@ -76,6 +78,8 @@
     b.appendChild(swatch(L.proposed));
     b.addEventListener('click', function () {
       setPicked(picked === L.id ? null : L.id);
+      floor = 0.5;
+      if (!reduce.matches) updateExplode();
     });
     buttons[L.id] = b;
     list.appendChild(b);
@@ -115,7 +119,6 @@
   setPicked(picked);
 
   // ---- Motion: ambient flows and scroll-linked explode -------------------
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var motionReady = false;
 
   function addFlows() {
@@ -159,7 +162,7 @@
     // Start where the drawing sits when the page opens (or mid-screen if it is
     // further down, as on phones) and finish once it has moved ~35% of the screen.
     var start = Math.min(vh * 0.55, center + window.pageYOffset);
-    var p = Math.max(0, Math.min(1, (start - center) / (vh * 0.35)));
+    var p = Math.max(floor, Math.min(1, (start - center) / (vh * 0.4)));
     stage.style.setProperty('--a', Math.max(0, 1 - 2 * p).toFixed(3));
     stage.style.setProperty('--b', Math.max(0, 2 * p - 1).toFixed(3));
   }

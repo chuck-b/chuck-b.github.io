@@ -100,8 +100,8 @@ h1,h2,h3,p{margin:0}
 .l3 .shift,.l5 .shift{opacity:calc(1 - var(--a, 0))}
 .lyr .leader,.lyr .dot,.lyr .lbn,.lyr .lbl{opacity:calc(1 - var(--a, 0))}
 
-/* Ambient flows. Solid = built, dashed = proposed, so moving dashes only ride on
-   dashed (proposed) lines or inside solid ducts. Added by JS when motion is allowed. */
+/* Ambient flows. Solid = built, dashed = current, so moving dashes only ride on
+   dashed (current) lines or inside solid ducts. Added by JS when motion is allowed. */
 @keyframes flow{to{stroke-dashoffset:-14}}
 @keyframes sig{to{stroke-dashoffset:-34}}
 @keyframes air{to{stroke-dashoffset:-18}}
@@ -116,7 +116,7 @@ h1,h2,h3,p{margin:0}
 .detail{background:var(--panel);border:1px solid var(--ink);padding:24px 28px;display:flex;flex-direction:column;gap:16px}
 .detail-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px}
 .tag{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--ink);border:1px solid var(--ink);padding:3px 8px}
-.tag.proposed{color:var(--blue);border:1px dashed var(--blue)}
+.tag.current{color:var(--blue);border:1px dashed var(--blue)}
 .detail h2{font-size:24px;line-height:1.2;font-weight:500;letter-spacing:-.01em}
 .detail p{font-size:16px;line-height:1.55;color:var(--body)}
 .detail-past{display:grid;grid-template-columns:110px 1fr;gap:12px;border-top:1px solid var(--hair);padding-top:14px}

@@ -3,32 +3,32 @@
   'use strict';
 
   var LAYERS = [
-    { id: 'model', n: '05', name: 'Model', proposed: true,
+    { id: 'model', n: '05', name: 'Model', current: true,
       thread: 'Build: models that get building physics right',
       now: 'General-purpose AI models have seen little building physics. Energy balances, psychrometrics and equipment limits can grade an answer automatically, so simulation can train models, not only test them, and show where each model and rule of thumb can be trusted.',
       past: 'Building, fluid and equipment simulators joined into one differentiable stack at PassiveLogic. Large synthetic, physics-based building datasets and ML surrogates at Cambio. Thermal models learned from smart-thermostat data.' },
-    { id: 'plant', n: '04', name: 'Plant & systems', proposed: true,
+    { id: 'plant', n: '04', name: 'Plant & systems', current: true,
       thread: 'Operate: certifiable control of interconnected systems',
       now: 'Central plants, campus and district energy and thermal storage are coupled systems, yet each site is still configured by hand. The aim is control that reads a site’s automation data, sets itself up, and keeps equipment and comfort limits as guarantees.',
       past: 'Gradient-based control optimization with differentiable physics at PassiveLogic. Detecting sensor, actuator and programming-logic faults in multi-zone VAV systems at NRC.' },
-    { id: 'people', n: '03', name: 'People', proposed: false,
+    { id: 'people', n: '03', name: 'People', current: false,
       thread: 'Occupants in the loop',
       now: 'Every layer is judged, in the end, by the people inside. Occupants run through all three projects, from what a model has to predict to whether an operator will trust a controller.',
       past: 'Connected-thermostat research at ecobee and in my PhD: occupancy prediction, schedule overrides, thermal models and data-driven control. Helped found the Donate Your Data dataset; occupant-centric controls with IEA EBC Annex 79.' },
-    { id: 'envelope', n: '02', name: 'Envelope', proposed: true,
+    { id: 'envelope', n: '02', name: 'Envelope', current: true,
       thread: 'Invest: retrofit decisions on incomplete information',
       now: 'Owners choose envelope upgrades, heat pumps and storage while knowing little about the building. The aim is to fill those gaps with honest uncertainty and show which missing fact, such as electrical service size, would most change the decision.',
       past: 'Electrification and retrofit recommendations across commercial portfolios at Cambio. Predictive shading control during my MASc at Carleton.' },
-    { id: 'meters', n: '01', name: 'Meters & data', proposed: true,
+    { id: 'meters', n: '01', name: 'Meters & data', current: true,
       thread: 'Invest: checked against measured outcomes',
       now: 'After a retrofit, estimate what it actually saved from partial monitoring, and feed that back into the next decision.',
       past: 'Savings evaluation for partner portfolios at NRC, including whether simple baseline models predict retrofit savings as well as complex ones. Ensemble Kalman filter model training.' }
   ];
 
   var OVERVIEW = {
-    label: 'LAYER 00 · WHOLE BUILDING', status: 'OVERVIEW', proposed: false,
+    label: 'LAYER 00 · WHOLE BUILDING', status: 'OVERVIEW', current: false,
     thread: 'Five layers, one system',
-    now: 'Pick a layer to see what I have worked on there and where the research is heading. Solid lines are past work; dashed lines are proposed.',
+    now: 'Pick a layer to see what I have worked on there and where the research is heading. Solid lines are past work; dashed lines are current work.',
     past: 'Twenty-three peer-reviewed papers across controls, occupants, fault detection, savings evaluation and thermal modelling, 2013–2025, alongside a decade of industry work.'
   };
 
@@ -47,14 +47,14 @@
   var picked = null;
   var floor = 0; // once a layer is picked, keep the drawing at least as open as designed
 
-  function swatch(proposed) {
+  function swatch(current) {
     var svg = document.createElementNS(SVGNS, 'svg');
     svg.setAttribute('width', '44'); svg.setAttribute('height', '6'); svg.setAttribute('aria-hidden', 'true');
     var line = document.createElementNS(SVGNS, 'line');
     line.setAttribute('x1', '0'); line.setAttribute('y1', '3'); line.setAttribute('x2', '44'); line.setAttribute('y2', '3');
-    line.setAttribute('stroke', proposed ? '#2C62A8' : '#1B1D22');
+    line.setAttribute('stroke', current ? '#2C62A8' : '#1B1D22');
     line.setAttribute('stroke-width', '1.5');
-    if (proposed) line.setAttribute('stroke-dasharray', '4 3');
+    if (current) line.setAttribute('stroke-dasharray', '4 3');
     svg.appendChild(line);
     return svg;
   }
@@ -75,7 +75,7 @@
     t.appendChild(span('lname', L.name));
     t.appendChild(span('lthread', L.thread));
     b.appendChild(t);
-    b.appendChild(swatch(L.proposed));
+    b.appendChild(swatch(L.current));
     b.addEventListener('click', function () {
       setPicked(picked === L.id ? null : L.id);
       floor = 0.5;
@@ -101,15 +101,15 @@
     for (var i = 0; i < LAYERS.length; i++) if (LAYERS[i].id === picked) cur = LAYERS[i];
     if (cur) {
       d.label.textContent = 'LAYER ' + cur.n + ' · ' + cur.name.toUpperCase();
-      d.tag.textContent = cur.proposed ? 'PROPOSED · ONGOING' : 'PAST WORK';
-      d.tag.classList.toggle('proposed', cur.proposed);
+      d.tag.textContent = cur.current ? 'CURRENT · ACTIVE' : 'PAST WORK';
+      d.tag.classList.toggle('current', cur.current);
       d.thread.textContent = cur.thread;
       d.now.textContent = cur.now;
       d.past.textContent = cur.past;
     } else {
       d.label.textContent = OVERVIEW.label;
       d.tag.textContent = OVERVIEW.status;
-      d.tag.classList.remove('proposed');
+      d.tag.classList.remove('current');
       d.thread.textContent = OVERVIEW.thread;
       d.now.textContent = OVERVIEW.now;
       d.past.textContent = OVERVIEW.past;

@@ -118,6 +118,64 @@
 
   setPicked(picked);
 
+  // ---- City mock-up: isometric boxes around the main building ----------
+  (function buildCity() {
+    var back = document.getElementById('city-back'), front = document.getElementById('city-front');
+    if (!back || !front) return;
+    var CX = 335, CY = 297;              // centre of the main building's footprint
+    var U = [0.866, 0.5], V = [0.866, -0.5], S = 330; // iso axes, grid spacing
+    function pt(u, v) { return [CX + (u * U[0] + v * V[0]), CY + (u * U[1] + v * V[1])]; }
+    function poly(svg, pts, cls) {
+      var p = document.createElementNS(SVGNS, 'polygon');
+      p.setAttribute('points', pts.map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' '));
+      p.setAttribute('class', cls); svg.appendChild(p);
+    }
+    function line(svg, a, b, cls) {
+      var l = document.createElementNS(SVGNS, 'line');
+      l.setAttribute('x1', a[0].toFixed(1)); l.setAttribute('y1', a[1].toFixed(1));
+      l.setAttribute('x2', b[0].toFixed(1)); l.setAttribute('y2', b[1].toFixed(1));
+      l.setAttribute('class', cls); svg.appendChild(l);
+    }
+    // Fixed "random" sizes so the city is the same on every visit.
+    var seed = 7; function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+    var sites = [];
+    for (var u = -2; u <= 2; u++) for (var v = -2; v <= 2; v++) {
+      var ring = Math.abs(u) + Math.abs(v);
+      if (ring > 3) continue;
+      sites.push({ u: u, v: v, ring: ring, w: 110 + rnd() * 90, d: 80 + rnd() * 70, h: 35 + rnd() * 110, main: !u && !v });
+    }
+    // Data network: dashed lines between grid neighbours, under every building.
+    sites.forEach(function (s) {
+      [[1, 0], [0, 1]].forEach(function (k) {
+        var n = sites.filter(function (o) { return o.u === s.u + k[0] && o.v === s.v + k[1]; })[0];
+        if (n) line(back, pt(s.u * S, s.v * S), pt(n.u * S, n.v * S), 'net');
+      });
+    });
+    var hub = document.createElementNS(SVGNS, 'circle');
+    sites.forEach(function (s) {
+      var c = pt(s.u * S, s.v * S), k = hub.cloneNode(false);
+      k.setAttribute('cx', c[0].toFixed(1)); k.setAttribute('cy', c[1].toFixed(1)); k.setAttribute('r', '6');
+      k.setAttribute('class', s.main ? 'hub main' : 'hub'); back.appendChild(k);
+    });
+    // Back to front: smaller (u - v) is further from the viewer.
+    sites.sort(function (a, b) { return (a.u - a.v) - (b.u - b.v) || (a.u + a.v) - (b.u + b.v); });
+    sites.forEach(function (s) {
+      if (s.main) return;
+      var host = (s.u - s.v) > 0 ? front : back;
+      var svg = document.createElementNS(SVGNS, 'g');
+      svg.setAttribute('opacity', s.ring > 2 ? '.45' : s.ring > 1 ? '.75' : '1');
+      host.appendChild(svg);
+      var cu = s.u * S, cv = s.v * S, hw = s.w / 2, hd = s.d / 2, h = s.h;
+      var g0 = pt(cu - hw, cv - hd), g1 = pt(cu + hw, cv - hd), g2 = pt(cu + hw, cv + hd), g3 = pt(cu - hw, cv + hd);
+      var up = function (q) { return [q[0], q[1] - h]; };
+      // Visible faces: front-left (g0-g1) and front-right (g1-g2), then the roof.
+      poly(svg, [g0, g1, up(g1), up(g0)], 'f sl');
+      poly(svg, [g1, g2, up(g2), up(g1)], 'f sr');
+      poly(svg, [up(g0), up(g1), up(g2), up(g3)], 'f tp');
+      for (var y = 22; y < h - 10; y += 26) line(svg, [g0[0] + 6, g0[1] - y + 3], [g1[0] - 6, g1[1] - y - 3], 'win');
+    });
+  })();
+
   // ---- Motion: ambient flows and scroll-linked explode -------------------
   var motionReady = false;
 
@@ -162,7 +220,15 @@
     // Start where the drawing sits when the page opens (or mid-screen if it is
     // further down, as on phones) and finish once it has moved ~35% of the screen.
     var start = Math.min(vh * 0.55, center + window.pageYOffset);
-    var p = Math.max(floor, Math.min(1, (start - center) / (vh * 0.4)));
+    // q: 0..1 over the whole range. First third zooms from the city into the
+    // building; the rest is the assembled -> designed -> spread explode.
+    var q = Math.max(0, Math.min(1, (start - center) / (vh * 0.6)));
+    var z = Math.min(1, q * 3);
+    var p = Math.max(floor, Math.max(0, (q - 1 / 3) * 1.5));
+    if (floor) z = 1;
+    var ez = 1 - Math.pow(1 - z, 2);
+    stage.style.setProperty('--z', (0.34 + 0.66 * ez).toFixed(3));
+    stage.style.setProperty('--co', (1 - z).toFixed(3));
     stage.style.setProperty('--a', Math.max(0, 1 - 2 * p).toFixed(3));
     stage.style.setProperty('--b', Math.max(0, 2 * p - 1).toFixed(3));
   }
